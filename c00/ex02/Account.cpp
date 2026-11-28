@@ -114,4 +114,6 @@ Account::~Account()
 {
 	_displayTimestamp();
 	std::cout << "index:" << _accountIndex << ';' << "amount:" << _amount << ';' << "closed" << std::endl;
+	--_nbAccounts;
+	_totalAmount -= _amount;
 }

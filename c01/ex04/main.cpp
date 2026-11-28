@@ -1,22 +1,31 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   phonebook.cpp                                      :+:      :+:    :+:   */
+/*   main.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: zaalrafa <zaalrafa@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/29 15:12:03 by zaalrafa          #+#    #+#             */
-/*   Updated: 2026/11/25 14:44:57 by zaalrafa         ###   ########.fr       */
+/*   Created: 2026/11/28 09:15:36 by zaalrafa          #+#    #+#             */
+/*   Updated: 2026/11/28 13:54:35 by zaalrafa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "phonebook.hpp"
-void print_contacts(contacts *contact)
+#include <fstream>
+#include <iostream>
+#include <string>
+
+int	main(int ac, char **av)
 {
-    int i = 0;
+	std::ifstream infile(av[1]);
 
-    while(contacts[i].)
-}
-void phonebook::search_contacts(){
-
+	if (!infile.is_open())
+	{
+		std::cout << "Error: Could not open the file!" << std::endl;
+		return (1);
+	}
+	std::string line;
+	while (std::getline(infile, line))
+	{
+		std::cout << line << std::endl;
+	}
 }
