@@ -1,13 +1,14 @@
 #include "Harl.hpp"
 
-int main(void)
+int main(int ac, char **av)
 {
-	Harl harl;
+	if (ac != 2)
+	{
+		std::cerr << "Usage: " << av[0] << " <level>" << std::endl;
+		return (1);
+	}
 
-	harl.complain("DEBUG");
-	harl.complain("INFO");
-	harl.complain("WARNING");
-	harl.complain("ERROR");
-	harl.complain("INVALID");
+	Harl harl;
+	harl.complain(av[1]);
 	return 0;
 }

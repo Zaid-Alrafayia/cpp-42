@@ -1,4 +1,4 @@
-NAME := harlFilter
+NAME := harl2.0
 CXX := c++
 CXXFLAGS := -Wall -Wextra -Werror -std=c++98
 RM := rm -f
