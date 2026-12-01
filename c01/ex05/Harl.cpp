@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Harl.cpp                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zaalrafa <zaalrafa@student.42.fr>          +#+  +:+       +#+        */
+/*   By: zaalrafa <zaalrafa@student.42amman.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 20:55:45 by zaalrafa          #+#    #+#             */
-/*   Updated: 2026/11/30 23:16:57 by zaalrafa         ###   ########.fr       */
+/*   Updated: 2026/12/01 09:34:09 by zaalrafa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,5 +47,5 @@ void Harl::complain(std::string level)
 			return;
 		}
 	}
-	std::cout << "Unknown level" << std::endl;
+	std::cout << "[ Probably complaining about insignificant problems ]" << std::endl;
 }
