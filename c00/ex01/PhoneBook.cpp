@@ -3,7 +3,8 @@
 #include <iostream>
 #include <sstream>
 
-static bool readContactField(const std::string &prompt, std::string &field)
+static bool readContactField(const std::string &prompt, std::string &field,
+	bool digitsOnly = false)
 {
 	while (true)
 	{
@@ -11,7 +12,12 @@ static bool readContactField(const std::string &prompt, std::string &field)
 		if (!std::getline(std::cin, field))
 			return (false);
 		if (field.find_first_not_of(" \t\r\n") != std::string::npos)
-			return (true);
+		{
+			if (!digitsOnly || field.find_first_not_of("0123456789") == std::string::npos)
+				return (true);
+			std::cout << "Phone number must contain digits only." << std::endl;
+			continue;
+		}
 		std::cout << "Field cannot be empty." << std::endl;
 	}
 }
@@ -35,7 +41,7 @@ void PhoneBook::add_contact()
 	if (!readContactField("First Name:", firstName)
 		|| !readContactField("Last Name:", lastName)
 		|| !readContactField("NickName:", nickName)
-		|| !readContactField("Phone Number:", phoneNum)
+		|| !readContactField("Phone Number:", phoneNum, true)
 		|| !readContactField("Darkest Secret:", darkestSecret))
 		return;
 	_contactList[_nextIndex].setFirstName(firstName);

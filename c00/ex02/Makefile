@@ -5,10 +5,12 @@ CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
 SRCS = Account.cpp test.cpp
 OBJS = Account.o test.o
+HEADERS = Account.hpp
+all: $(NAME) $(HEADERS)
 
-all: $(NAME)
+$(OBJS): $(HEADERS)
 
-$(NAME): $(OBJS)
+$(NAME): $(OBJS) 
 	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
 
 clean:
