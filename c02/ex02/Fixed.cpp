@@ -23,6 +23,12 @@ Fixed::Fixed(const Fixed &other) : _rawBits(other._rawBits)
 {
 	std::cout << "Copy constructor called" << std::endl;
 }
+	int Fixed::getRawBits(void){
+		return(_rawBits);
+	}
+	void Fixed::setRawBits(int bits){
+		_rawBits = bits;
+	}
 
 Fixed &Fixed::operator=(const Fixed &other)
 {

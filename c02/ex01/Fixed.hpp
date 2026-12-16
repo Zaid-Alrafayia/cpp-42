@@ -15,6 +15,8 @@ class Fixed
 
 	int toInt(void) const;
 	float toFloat(void) const;
+	int getRawBits(void);
+	void setRawBits(int bits);
 
   private:
 	int _rawBits;

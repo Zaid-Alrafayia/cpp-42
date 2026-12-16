@@ -12,6 +12,8 @@ class Fixed
 	Fixed(const Fixed &other);
 	Fixed &operator=(const Fixed &other);
 	~Fixed();
+	int getRawBits(void);
+	void setRawBits(int bits);
 
 	bool operator>(const Fixed &other) const;
 	bool operator<(const Fixed &other) const;

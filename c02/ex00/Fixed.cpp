@@ -19,6 +19,13 @@ Fixed &Fixed::operator=(const Fixed &other)
 		_rawBits = other._rawBits;
 	return *this;
 }
+	int Fixed::getRawBits(void){
+		return(_rawBits);
+	}
+	void Fixed::setRawBits(int bits){
+		_rawBits = bits;
+	}
+
 
 Fixed::~Fixed()
 {

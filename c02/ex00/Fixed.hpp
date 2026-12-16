@@ -8,6 +8,8 @@ class Fixed
 	Fixed(const Fixed &other);
 	Fixed &operator=(const Fixed &other);
 	~Fixed();
+	int getRawBits(void);
+	void setRawBits(int bits);
 
   private:
 	int _rawBits;
