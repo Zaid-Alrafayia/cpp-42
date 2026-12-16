@@ -24,6 +24,14 @@ int main(void)
 	const Point collinearA(0.0f, 0.0f);
 	const Point collinearB(5.0f, 0.0f);
 	const Point collinearC(10.0f, 0.0f);
+	const Point smallA(0.0f, 0.0f);
+	const Point smallB(0.05f, 0.0f);
+	const Point smallC(0.0f, 0.05f);
+	const Point smallInside(0.01f, 0.01f);
+	const Point largeA(0.0f, 0.0f);
+	const Point largeB(5000.0f, 0.0f);
+	const Point largeC(0.0f, 5000.0f);
+	const Point largeInside(1000.0f, 1000.0f);
 	int failures = 0;
 
 	failures += !check("inside", a, b, c, inside, true);
@@ -38,6 +46,10 @@ int main(void)
 	failures += !check("reversed winding", a, c, b, inside, true);
 	failures += !check("degenerate triangle", collinearA, collinearB,
 					   collinearC, inside, false);
+	failures += !check("small triangle inside", smallA, smallB, smallC,
+					   smallInside, true);
+	failures += !check("large triangle inside", largeA, largeB, largeC,
+					   largeInside, true);
 
 	return failures == 0 ? 0 : 1;
 }

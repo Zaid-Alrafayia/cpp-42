@@ -8,7 +8,7 @@ Fixed::Fixed() : _rawBits(0)
 	std::cout << "Default constructor called" << std::endl;
 }
 
-Fixed::Fixed(const int value) : _rawBits(value << _fractionalBits)
+Fixed::Fixed(const int value) : _rawBits(value * (1 << _fractionalBits))
 {
 	std::cout << "Int constructor called" << std::endl;
 }
@@ -23,12 +23,15 @@ Fixed::Fixed(const Fixed &other) : _rawBits(other._rawBits)
 {
 	std::cout << "Copy constructor called" << std::endl;
 }
-	int Fixed::getRawBits(void){
-		return(_rawBits);
-	}
-	void Fixed::setRawBits(int bits){
-		_rawBits = bits;
-	}
+int Fixed::getRawBits(void) const
+{
+	return _rawBits;
+}
+
+void Fixed::setRawBits(int const raw)
+{
+	_rawBits = raw;
+}
 
 Fixed &Fixed::operator=(const Fixed &other)
 {

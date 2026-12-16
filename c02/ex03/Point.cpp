@@ -1,7 +1,5 @@
 #include "Point.hpp"
 
-#include <iostream>
-
 Point::Point() : _x(0), _y(0)
 {
 }
@@ -22,7 +20,6 @@ Point &Point::operator=(const Point &other)
 
 Point::~Point()
 {
-    std::cout << "Destructor called" << std::endl;
 }
 
 const Fixed &Point::getX(void) const
