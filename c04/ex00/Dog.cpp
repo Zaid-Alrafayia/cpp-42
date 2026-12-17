@@ -1,26 +1,31 @@
 #include "Dog.hpp"
 
-void Dog::makeSound() const
-{
-    std::cout << "WOOF!!" << std::endl;
-}
+#include <iostream>
+
 Dog::Dog() : Animal("Dog")
 {
-    std::cout << "default constructor called" << std::endl;
+	std::cout << "Dog default constructor called" << std::endl;
 }
-Dog::Dog(const Dog &other) : Animal(other._type)
+
+Dog::Dog(const Dog &other) : Animal(other)
 {
-    std::cout << "copy constructor called" << std::endl;
+	std::cout << "Dog copy constructor called" << std::endl;
 }
+
 Dog &Dog::operator=(const Dog &other)
 {
-    std::cout << "Copy assignment operator called" << std::endl;
-    if (this != &other)
-        _type = other._type;
-    return *this;
+	std::cout << "Dog copy assignment operator called" << std::endl;
+	if (this != &other)
+		Animal::operator=(other);
+	return *this;
 }
 
 Dog::~Dog()
 {
-    std::cout << "destructor called" << std::endl;
+	std::cout << "Dog destructor called" << std::endl;
+}
+
+void Dog::makeSound() const
+{
+	std::cout << "WOOF!!" << std::endl;
 }

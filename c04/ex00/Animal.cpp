@@ -1,36 +1,47 @@
 #include "Animal.hpp"
-void Animal::makeSound() const
+
+#include <iostream>
+
+Animal::Animal() : type("Animal")
 {
-    std::cout << "animal cant make sound" << std::endl;
+	std::cout << "Animal default constructor called" << std::endl;
 }
-Animal::Animal() : _type("")
+
+Animal::Animal(const std::string &animalType) : type(animalType)
 {
-    std::cout << "default constructor called" << std::endl;
+	std::cout << "Animal constructor called with type " << type
+			  << std::endl;
 }
-Animal::Animal(std::string name) : _type(name)
+
+Animal::Animal(const Animal &other) : type(other.type)
 {
-    std::cout << "constructor with type of " << name << std::endl;
+	std::cout << "Animal copy constructor called" << std::endl;
 }
-std::string Animal::getType(void) const
-{
-    return (_type);
-}
-Animal::Animal(const Animal &other) : _type(other._type)
-{
-    std::cout << "copy constructor called" << std::endl;
-}
-void Animal::setType(std::string typ)
-{
-    _type = typ;
-}
+
 Animal &Animal::operator=(const Animal &other)
 {
-    std::cout << "Copy assignment operator called" << std::endl;
-    if (this != &other)
-        _type = other._type;
-    return *this;
+	std::cout << "Animal copy assignment operator called" << std::endl;
+	if (this != &other)
+		type = other.type;
+	return *this;
 }
+
 Animal::~Animal()
 {
-    std::cout << "destructor called" << std::endl;
+	std::cout << "Animal destructor called" << std::endl;
+}
+
+void Animal::makeSound() const
+{
+	std::cout << "Animal makes a generic sound" << std::endl;
+}
+
+std::string Animal::getType(void) const
+{
+	return type;
+}
+
+void Animal::setType(const std::string &animalType)
+{
+	type = animalType;
 }

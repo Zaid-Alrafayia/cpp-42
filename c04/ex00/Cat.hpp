@@ -1,12 +1,17 @@
-#include <iostream>
+#ifndef CAT_HPP
+#define CAT_HPP
+
 #include "Animal.hpp"
 
 class Cat : public Animal
 {
-public:
-    virtual void makeSound() const ;
-    Cat();
-    Cat(const Cat &other);
-    Cat &operator=(const Cat &other);
-    ~Cat();
+  public:
+	Cat();
+	Cat(const Cat &other);
+	Cat &operator=(const Cat &other);
+	~Cat();
+
+	virtual void makeSound() const;
 };
+
+#endif

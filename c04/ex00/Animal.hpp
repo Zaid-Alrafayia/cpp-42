@@ -1,19 +1,23 @@
-#include <iostream>
 #ifndef ANIMAL_HPP
 #define ANIMAL_HPP
+
+#include <string>
+
 class Animal
 {
-protected:
-    std::string _type;
+  protected:
+	std::string type;
 
-public:
-    virtual void makeSound() const;
-    Animal();
-    Animal(std::string name);
-    Animal(const Animal &other);
-    virtual std::string getType(void) const;
-    void setType(std::string typ);
-    Animal &operator=(const Animal &other);
-    virtual ~Animal();
+  public:
+	Animal();
+	Animal(const std::string &animalType);
+	Animal(const Animal &other);
+	Animal &operator=(const Animal &other);
+	virtual ~Animal();
+
+	virtual void makeSound() const;
+	std::string getType(void) const;
+	void setType(const std::string &animalType);
 };
+
 #endif
